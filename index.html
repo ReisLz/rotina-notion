@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rotina Fixa (Seg–Sex)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #191919; /* Fundo Notion Dark */
+      color: #e6e6e6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 6px;
+    }
+
+    #weekend-banner {
+      display: none;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      background-color: #26231a;
+      border: 1px solid #4a3b18;
+      border-radius: 4px;
+      color: #ffd875;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    th, td {
+      border: 1px solid #2f2f2f;
+      padding: 8px 7px;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Cabeçalho e horários */
+    thead th {
+      background-color: #203326;
+      color: #d8e6dc;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    tbody th {
+      background-color: #1e2d23;
+      color: #d8e6dc;
+      font-weight: 600;
+      width: 16%;
+      font-size: 12px;
+    }
+
+    /* Blocos de pausa (Treino/Almoço e Banho/Jantar) */
+    tr.break td {
+      background-color: #1c2c3d;
+    }
+
+    /* Bloco flexível (Café / Extra 3D / Faculdade) */
+    tr.flex td {
+      background-color: #212428;
+    }
+
+    /* Noite livre */
+    tr.night td {
+      background-color: #1c1c1c;
+      color: #bdbdbd;
+    }
+
+    strong {
+      color: #f5f5f5;
+      font-weight: 600;
+    }
+
+    .muted {
+      color: #a8a8a8;
+      font-style: italic;
+      font-size: 12px;
+    }
+
+    /* Destaque da COLUNA do dia atual */
+    .today-col {
+      background-color: rgba(212, 165, 68, 0.11) !important;
+    }
+    thead th.today-col {
+      background-color: #4a3b18 !important;
+      color: #ffd875 !important;
+    }
+
+    /* Destaque da LINHA do horário atual */
+    tr.now-row td {
+      background-color: rgba(212, 165, 68, 0.11) !important;
+    }
+    tr.now-row th {
+      background-color: #4a3b18 !important;
+      color: #ffd875 !important;
+    }
+
+    /* Destaque da CÉLULA EXATA (cruzamento dia + horário) */
+    td.active-now {
+      background-color: rgba(212, 165, 68, 0.30) !important;
+      outline: 2px solid #e5b84b;
+      outline-offset: -2px;
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="weekend-banner"></div>
+
+  <table id="routine">
+    <thead>
+      <tr>
+        <th>HORÁRIO</th>
+        <th data-day="1">SEG</th>
+        <th data-day="2">TER</th>
+        <th data-day="3">QUA</th>
+        <th data-day="4">QUI</th>
+        <th data-day="5">SEX</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-slot="0">
+        <th>08:00 – 09:30</th>
+        <td data-day="1">Café / Idioma / Axie</td>
+        <td data-day="2">Café / Idioma / Axie</td>
+        <td data-day="3">Café / Idioma / Axie</td>
+        <td data-day="4">Café / Idioma / Axie</td>
+        <td data-day="5">Café / Idioma / Axie</td>
+      </tr>
+      <tr data-slot="1">
+        <th>09:30 – 12:00</th>
+        <td data-day="1"><strong>Operação 3D</strong><br><span class="muted">Fila + Modelagem</span></td>
+        <td data-day="2"><strong>Operação 3D</strong><br><span class="muted">Fila + Pintura</span></td>
+        <td data-day="3"><strong>Operação 3D</strong><br><span class="muted">Fila + Modelagem</span></td>
+        <td data-day="4"><strong>Operação 3D</strong><br><span class="muted">Fila + Pintura</span></td>
+        <td data-day="5"><strong>Operação 3D</strong><br><span class="muted">Fila + Modelagem</span></td>
+      </tr>
+      <tr data-slot="2" class="break">
+        <th>12:00 – 14:30</th>
+        <td data-day="1">Treino + Almoço + Livre</td>
+        <td data-day="2">Treino + Almoço + Livre</td>
+        <td data-day="3">Treino + Almoço + Livre</td>
+        <td data-day="4">Treino + Almoço + Livre</td>
+        <td data-day="5">Treino + Almoço + Livre</td>
+      </tr>
+      <tr data-slot="3">
+        <th>14:30 – 16:30</th>
+        <td data-day="1"><strong>Série Feijão</strong><br><span class="muted">Roteiro / Animação</span></td>
+        <td data-day="2"><strong>Série Feijão</strong><br><span class="muted">Roteiro / Animação</span></td>
+        <td data-day="3"><strong>Série Feijão</strong><br><span class="muted">Roteiro / Animação</span></td>
+        <td data-day="4"><strong>Série Feijão</strong><br><span class="muted">Roteiro / Animação</span></td>
+        <td data-day="5"><strong>Série Feijão</strong><br><span class="muted">Roteiro / Animação</span></td>
+      </tr>
+      <tr data-slot="4" class="flex">
+        <th>16:30 – 18:00</th>
+        <td data-day="1">Café / <strong>Livre</strong><br><span class="muted">ou Extra 3D</span></td>
+        <td data-day="2">Café + <strong>Faculdade EAD</strong></td>
+        <td data-day="3">Café / <strong>Livre</strong><br><span class="muted">ou Extra 3D</span></td>
+        <td data-day="4">Café + <strong>Faculdade EAD</strong></td>
+        <td data-day="5">Café / <strong>Livre</strong><br><span class="muted">ou Extra 3D</span></td>
+      </tr>
+      <tr data-slot="5" class="break">
+        <th>18:00 – 20:00</th>
+        <td data-day="1">Livre / Banho / Jantar</td>
+        <td data-day="2">Livre / Banho / Jantar</td>
+        <td data-day="3">Livre / Banho / Jantar</td>
+        <td data-day="4">Livre / Banho / Jantar</td>
+        <td data-day="5">Livre / Banho / Jantar</td>
+      </tr>
+      <tr data-slot="6">
+        <th>20:00 – 21:30</th>
+        <td data-day="1"><strong>PINDORAMA</strong><br><span class="muted">1h ou 1 card</span></td>
+        <td data-day="2"><strong>PINDORAMA</strong><br><span class="muted">1h ou 1 card</span></td>
+        <td data-day="3"><strong>PINDORAMA</strong><br><span class="muted">1h ou 1 card</span></td>
+        <td data-day="4"><strong>PINDORAMA</strong><br><span class="muted">1h ou 1 card</span></td>
+        <td data-day="5"><strong>PINDORAMA</strong><br><span class="muted">1h ou 1 card</span></td>
+      </tr>
+      <tr data-slot="7" class="night">
+        <th>21:30+</th>
+        <td data-day="1">Descanso / Lazer<br><span class="muted">ou estender PINDORAMA</span></td>
+        <td data-day="2">Descanso / Lazer<br><span class="muted">ou estender PINDORAMA</span></td>
+        <td data-day="3">Descanso / Lazer<br><span class="muted">ou estender PINDORAMA</span></td>
+        <td data-day="4">Descanso / Lazer<br><span class="muted">ou estender PINDORAMA</span></td>
+        <td data-day="5">Descanso / Lazer<br><span class="muted">ou estender PINDORAMA</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function getCurrentSlot(totalMinutes) {
+      if (totalMinutes >= 480 && totalMinutes < 570) return 0;   // 08:00 - 09:30
+      if (totalMinutes >= 570 && totalMinutes < 720) return 1;   // 09:30 - 12:00
+      if (totalMinutes >= 720 && totalMinutes < 870) return 2;   // 12:00 - 14:30
+      if (totalMinutes >= 870 && totalMinutes < 990) return 3;   // 14:30 - 16:30
+      if (totalMinutes >= 990 && totalMinutes < 1080) return 4;  // 16:30 - 18:00
+      if (totalMinutes >= 1080 && totalMinutes < 1200) return 5; // 18:00 - 20:00
+      if (totalMinutes >= 1200 && totalMinutes < 1290) return 6; // 20:00 - 21:30
+      return 7;                                                  // 21:30+ (até 07:59)
+    }
+
+    function updateHighlight() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Dom, 1 = Seg ... 5 = Sex, 6 = Sáb
+      const totalMinutes = now.getHours() * 60 + now.getMinutes();
+      const banner = document.getElementById('weekend-banner');
+
+      document.querySelectorAll('.today-col, .now-row, .active-now').forEach(el => {
+        el.classList.remove('today-col', 'now-row', 'active-now');
+      });
+
+      // Comportamento no fim de semana (sem coluna acesa)
+      if (day === 0 || day === 6) {
+        banner.style.display = 'block';
+        banner.textContent = day === 0
+          ? 'Domingo — Rotina livre • Lembrete: Manutenção 3D e planejar semana.'
+          : 'Sábado — Rotina livre.';
+        return;
+      }
+
+      banner.style.display = 'none';
+      const slot = getCurrentSlot(totalMinutes);
+
+      document.querySelectorAll(`[data-day="${day}"]`).forEach(el => {
+        el.classList.add('today-col');
+      });
+
+      const activeRow = document.querySelector(`tr[data-slot="${slot}"]`);
+      if (activeRow) {
+        activeRow.classList.add('now-row');
+        const activeCell = activeRow.querySelector(`td[data-day="${day}"]`);
+        if (activeCell) activeCell.classList.add('active-now');
+      }
+    }
+
+    updateHighlight();
+    setInterval(updateHighlight, 60000);
+  </script>
+</body>
+</html>
